@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steve Dunlop | Founder & CEO | B2B Technology Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --highlight-light: #ff6b8a;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+            --bg: #0f0f1a;
+            --success: #4ade80;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--highlight);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--highlight) 0%, transparent 70%);
+            opacity: 0.08;
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--highlight) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--highlight-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--text-muted);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--highlight);
+            color: var(--highlight);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--highlight);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--primary);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-left {
+            position: sticky;
+            top: 120px;
+        }
+
+        .about-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--highlight));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 0 auto 2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat {
+            background: var(--secondary);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--highlight);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .skills-section {
+            margin-top: 2rem;
+        }
+
+        .skills-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            background: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Key Metrics Section */
+        .metrics {
+            background: var(--bg);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--highlight);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--primary);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--highlight), var(--accent));
+        }
+
+        .timeline-item {
+            padding: 2rem 2rem 2rem 3rem;
+            background: var(--secondary);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            margin-left: 2rem;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--highlight);
+            border-radius: 50%;
+            left: -2.45rem;
+            top: 2.5rem;
+            border: 3px solid var(--bg);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-date {
+            color: var(--highlight);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(233, 69, 96, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-achievements {
+            list-style: none;
+        }
+
+        .timeline-achievements li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-achievements li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 6px;
+            height: 6px;
+            background: var(--highlight);
+            border-radius: 50%;
+        }
+
+        /* Expertise Section */
+        .expertise {
+            background: var(--bg);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .expertise-card {
+            background: var(--primary);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(233, 69, 96, 0.3);
+        }
+
+        .expertise-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .expertise-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .expertise-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Brands Section */
+        .brands {
+            background: var(--primary);
+        }
+
+        .brands-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .brand-tag {
+            background: var(--secondary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .brand-tag:hover {
+            border-color: var(--highlight);
+            color: var(--text);
+        }
+
+        /* Education Section */
+        .education {
+            background: var(--bg);
+        }
+
+        .education-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--primary);
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .education-logo {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .education-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-degree {
+            color: var(--highlight);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .years {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            text-align: center;
+        }
+
+        .contact p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: var(--highlight);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-link:hover {
+            background: var(--highlight);
+            transform: translateY(-3px);
+            border-color: var(--highlight);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg);
+            padding: 2rem 5%;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-left {
+                position: static;
+            }
+
+            .about-stats {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item {
+                margin-left: 1.5rem;
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -1.95rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .metric-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Steve<span>Dunlop</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn">&#9776;</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="status-badge">Open to senior operating roles</div>
+            <h1>Steve Dunlop</h1>
+            <p class="subtitle">Founder & CEO | B2B Technology Leader</p>
+            <p class="tagline">I'm a founder-operator who builds and scales B2B technology businesses through growth, complexity, and change. My strength sits at the intersection of strategy and execution.</p>
+            <div class="cta-buttons">
+                <a href="mailto:mail@stevedunlop.net" class="btn btn-primary">Get in Touch</a>
+                <a href="#experience" class="btn btn-secondary">View Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics Section -->
+    <section class="metrics">
+        <h2 class="section-title">Track Record</h2>
+        <p class="section-subtitle">Key achievements from building and scaling A Million Ads</p>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">$15.6M</div>
+                <div class="metric-label">Revenue (2024)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$5.1M</div>
+                <div class="metric-label">EBITDA (2024)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$5.5M+</div>
+                <div class="metric-label">Capital Raised</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">100+</div>
+                <div class="metric-label">Team Size</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-left">
+                <div class="about-image">SD</div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">9+</div>
+                        <div class="stat-label">Years as CEO</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Years with AI</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Founder-Operator & Technology Executive</h3>
+                <p>I founded and led A Million Ads, where I pioneered dynamic creative technology for audio advertising and scaled the company from zero to international commercial success across the UK, US, and Europe.</p>
+                <p>As CEO, I operated across the full stack: product invention, go-to-market, revenue growth, fundraising, international expansion, and building high-performing cross-functional teams. I wrote the code for the first version of the tool before building a product and engineering team to scale.</p>
+                <p>I've taken ideas from first principles to shipped product, turned early traction into repeatable revenue, and helped businesses professionalise as they move from founder-led to institutional scale. I'm most effective where clarity, pace, and judgement matter, particularly in high-growth or transitional environments.</p>
+                <p>AI has been a practical part of my work for years, not a buzzword. Since 2018 I've embedded AI into production software, worked hands-on with model development and proprietary data, and used modern AI tools day-to-day to accelerate decision-making, prototyping, and delivery.</p>
+                <p><strong>I'm now exploring senior operating roles (COO, revenue, or founder-right-hand) where I can bring leverage, calm, and momentum to ambitious teams scaling their next chapter.</strong></p>
+
+                <div class="skills-section">
+                    <h4>Top Skills</h4>
+                    <div class="skills-grid">
+                        <span class="skill-tag">Artificial Intelligence (AI)</span>
+                        <span class="skill-tag">Management</span>
+                        <span class="skill-tag">Software Development</span>
+                        <span class="skill-tag">Strategy</span>
+                        <span class="skill-tag">Fundraising</span>
+                        <span class="skill-tag">Go-to-Market</span>
+                        <span class="skill-tag">Product Development</span>
+                        <span class="skill-tag">Team Building</span>
+                        <span class="skill-tag">International Expansion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">Over two decades of building, scaling, and transforming media and technology businesses</p>
+        <div class="timeline">
+            <!-- AMA -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Founder and CEO</h3>
+                        <p class="timeline-company">AMA (A Million Ads)</p>
+                        <p class="timeline-location">London, United Kingdom</p>
+                    </div>
+                    <span class="timeline-date">Aug 2015 - Dec 2024 (9 years 5 months)</span>
+                </div>
+                <p class="timeline-description">Founder and CEO of industry-first Dynamic Creative and Personalization startup for digital audio. A Million Ads provides dynamic audio advertising for users of podcast, digital radio and music streaming services in the UK, Europe and the US.</p>
+                <ul class="timeline-achievements">
+                    <li>Led growth from start-up to scale-up, growing revenue to $15.6m in 2024 with EBITDA of $5.1m, raising angel and seed rounds totalling over $5.5m</li>
+                    <li>Wrote the code for the first version of the tool before building a product and engineering team to scale. Led the integration of AI into the tool and pioneered a continuous integration and deployment methodology</li>
+                    <li>Built and led a team of over 100 in London and New York, prioritizing long-term value creation over short-term wins, and always pushing for product-market fit that resonated with customers</li>
+                </ul>
+            </div>
+
+            <!-- Global Radio -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Head of Strategy and Development</h3>
+                        <p class="timeline-company">Global Radio</p>
+                        <p class="timeline-location">London, United Kingdom</p>
+                    </div>
+                    <span class="timeline-date">Jan 2013 - Jul 2015 (2 years 7 months)</span>
+                </div>
+                <p class="timeline-description">Leading the next phase of growth for the UK's largest commercial radio operator, owning the strategy that will transform the business into a fully digital music and entertainment publisher.</p>
+                <ul class="timeline-achievements">
+                    <li>Owned the roadmap for the next generation of mobile products including streaming services and audio advertising networks</li>
+                    <li>Deal making with adjacent industry players including Facebook, Spotify, YouTube, Universal Music, Apple, Warner Music</li>
+                    <li>Managed the investment and acquisition pipeline. Successful transactions include acquisition of international tech business and equity investment in global ad tech player</li>
+                    <li>Ran the Board's future scenario planning activity focusing on agile product development, digital music, digital audio advertising, and audience data</li>
+                </ul>
+            </div>
+
+            <!-- Intel -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Strategy Consultant, Intel Media</h3>
+                        <p class="timeline-company">Intel Corporation</p>
+                    </div>
+                    <span class="timeline-date">May 2012 - Aug 2012 (4 months)</span>
+                </div>
+                <p class="timeline-description">Consulting engagement with Media division of Intel, advising on strategy and product roadmap.</p>
+                <ul class="timeline-achievements">
+                    <li>Scaled the opportunity and guided the engineering team to incorporate social media features into revolutionary over-the-top cloud TV product</li>
+                    <li>Built the framework for growing a self-sustaining third-party developer ecosystem</li>
+                </ul>
+            </div>
+
+            <!-- BBC -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Strategy Manager</h3>
+                        <p class="timeline-company">BBC Policy and Strategy</p>
+                        <p class="timeline-location">London, United Kingdom</p>
+                    </div>
+                    <span class="timeline-date">Aug 2010 - Dec 2012 (2 years 5 months)</span>
+                </div>
+                <p class="timeline-description">Managing strategy projects with multiple stakeholders, clarifying and communicating complex issues to a broad audience across the BBC, including the Director General.</p>
+                <ul class="timeline-achievements">
+                    <li>Long term strategy development for BBC's interests in Connected TV and Video on Demand platforms including iPlayer, TiVo and YouView</li>
+                    <li>Developed the strategic direction for BBC's relationships with third party platforms Freeview, Freesat, Sky and Virgin Media</li>
+                    <li>Managed the Delivering Quality First cost efficiencies programme for BBC Audio and Music</li>
+                </ul>
+            </div>
+
+            <!-- Techlightenment -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Director of Client Services / Head of Media & Entertainment</h3>
+                        <p class="timeline-company">Techlightenment (SMART)</p>
+                    </div>
+                    <span class="timeline-date">Aug 2011 - May 2012 (10 months)</span>
+                </div>
+                <p class="timeline-description">Director at social media advertising and data start-up.</p>
+                <ul class="timeline-achievements">
+                    <li>Directed engagements with key brands including The Guardian, LOVEFiLM, Channel 4, Burberry, and Phones4U</li>
+                    <li>Grew new business pipeline from 20 to over 100 companies</li>
+                    <li>Managed client services team of six account managers and executives</li>
+                </ul>
+            </div>
+
+            <!-- Ingenious Media -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Senior Consultant</h3>
+                        <p class="timeline-company">Ingenious Media</p>
+                    </div>
+                    <span class="timeline-date">Jan 2010 - Sep 2010 (9 months)</span>
+                </div>
+                <p class="timeline-description">Senior Consultant with strategy consultancy combined with quantitative and qualitative research agency.</p>
+                <ul class="timeline-achievements">
+                    <li>Developed strategy for UK Commercial Radio to renegotiate music licensing deals</li>
+                    <li>Commercial Due Diligence of West End Theatre Ticket Agent resulting in £20m MBO</li>
+                    <li>Assisted CEO and Chairman of major UK TV broadcaster formulate game-changing regulatory strategy</li>
+                </ul>
+            </div>
+
+            <!-- Bauer Media -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Deputy Programme Director / Programme Manager</h3>
+                        <p class="timeline-company">Bauer Media (Key 103, The Hits, Smash Hits)</p>
+                    </div>
+                    <span class="timeline-date">Jul 2008 - Jan 2010 (1 year 7 months)</span>
+                </div>
+                <ul class="timeline-achievements">
+                    <li>Operational control of commercial music radio stations</li>
+                    <li>Managed on-air schedule, selected music playlist, engaged with record industry, coached talent, generated sponsorship ideas, produced live outside broadcasts</li>
+                </ul>
+            </div>
+
+            <!-- XFM -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Senior Producer</h3>
+                        <p class="timeline-company">XFM Manchester 97.7</p>
+                    </div>
+                    <span class="timeline-date">Oct 2006 - May 2008 (1 year 8 months)</span>
+                </div>
+                <ul class="timeline-achievements">
+                    <li>Responsible for all production on the station and part of the network imaging team</li>
+                </ul>
+            </div>
+
+            <!-- Spectrum -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Senior Associate</h3>
+                        <p class="timeline-company">Spectrum Strategy Consultants</p>
+                    </div>
+                    <span class="timeline-date">Apr 2002 - Sep 2006 (4 years 6 months)</span>
+                </div>
+                <p class="timeline-description">Boutique media and telecoms strategy consultancy.</p>
+                <ul class="timeline-achievements">
+                    <li>HD Television scenario planning for BBC; included channel migration timetable signed off by Director General</li>
+                    <li>Managed competitive tender for Vodafone UK's web content filtering system</li>
+                    <li>Strategy support for Siemens as they became the successful bidder for BBC's technology division</li>
+                    <li>Assessment of UK commercial radio sector for OFCOM to assist licence cost and renewal policy decisions</li>
+                </ul>
+            </div>
+
+            <!-- Early Career -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3 class="timeline-title">Software Developer</h3>
+                        <p class="timeline-company">IBM PC Company / NetInfo</p>
+                    </div>
+                    <span class="timeline-date">1996 - 1999</span>
+                </div>
+                <ul class="timeline-achievements">
+                    <li>Networking Software developer at IBM (Pre-University scheme)</li>
+                    <li>Lotus Notes web developer at NetInfo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="expertise">
+        <h2 class="section-title">Areas of Expertise</h2>
+        <p class="section-subtitle">Core competencies developed over two decades in media and technology</p>
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <div class="expertise-icon">&#127919;</div>
+                <h3>Founder Operations</h3>
+                <p>Taking ideas from first principles to shipped product. Building from zero to scale with clarity, pace, and sound judgement in high-growth environments.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">&#129302;</div>
+                <h3>AI Integration</h3>
+                <p>Since 2018, embedding AI into production software, working hands-on with model development and proprietary data to transform business operations.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">&#128200;</div>
+                <h3>Revenue Growth</h3>
+                <p>Turning early traction into repeatable revenue. Go-to-market strategy, international expansion, and building sustainable growth engines.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">&#128101;</div>
+                <h3>Team Building</h3>
+                <p>Building and leading high-performing cross-functional teams. Helping businesses professionalise from founder-led to institutional scale.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">&#127897;</div>
+                <h3>Audio & Media Tech</h3>
+                <p>Deep expertise in digital audio, dynamic creative, personalization technology, and the transformation of traditional media to digital.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">&#128176;</div>
+                <h3>Fundraising & M&A</h3>
+                <p>Raised $5.5M+ in angel and seed rounds. Managed investment pipelines and successful acquisitions at major media companies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands">
+        <h2 class="section-title">Companies & Clients</h2>
+        <p class="section-subtitle">Organizations I've worked with and for throughout my career</p>
+        <div class="brands-grid">
+            <span class="brand-tag">A Million Ads</span>
+            <span class="brand-tag">Global Radio</span>
+            <span class="brand-tag">BBC</span>
+            <span class="brand-tag">Intel</span>
+            <span class="brand-tag">Vodafone</span>
+            <span class="brand-tag">Siemens</span>
+            <span class="brand-tag">Facebook</span>
+            <span class="brand-tag">Spotify</span>
+            <span class="brand-tag">YouTube</span>
+            <span class="brand-tag">Apple</span>
+            <span class="brand-tag">Universal Music</span>
+            <span class="brand-tag">Warner Music</span>
+            <span class="brand-tag">The Guardian</span>
+            <span class="brand-tag">Channel 4</span>
+            <span class="brand-tag">Burberry</span>
+            <span class="brand-tag">LOVEFiLM</span>
+            <span class="brand-tag">OFCOM</span>
+            <span class="brand-tag">Sky</span>
+            <span class="brand-tag">Virgin Media</span>
+            <span class="brand-tag">Bauer Media</span>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-card">
+            <div class="education-logo">&#127891;</div>
+            <h3>Cambridge University</h3>
+            <p class="education-degree">MEng, MA (Hons) - Manufacturing Engineering</p>
+            <p class="years">1997 - 2001</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <p>I'm exploring senior operating roles (COO, revenue, or founder-right-hand) where I can bring leverage, calm, and momentum to ambitious teams scaling their next chapter.</p>
+        <div class="contact-info">
+            <a href="mailto:mail@stevedunlop.net" class="contact-item">
+                &#9993; mail@stevedunlop.net
+            </a>
+            <a href="https://www.linkedin.com/in/stevedunlop/" target="_blank" class="contact-item">
+                &#128279; LinkedIn Profile
+            </a>
+        </div>
+        <a href="mailto:mail@stevedunlop.net" class="btn btn-primary">Start a Conversation</a>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/stevedunlop/" target="_blank" class="social-link" title="LinkedIn">in</a>
+            <a href="mailto:mail@stevedunlop.net" class="social-link" title="Email">@</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Steve Dunlop. All rights reserved.</p>
+    </footer>
+</body>
+</html>
